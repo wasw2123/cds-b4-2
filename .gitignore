@@ -1,0 +1,34 @@
+# Mission archives & binaries (제공 바이너리는 저장소에 올리지 않는다)
+agent-app-leak.zip
+agent-app-leak-*
+agent-leak-app-*
+agent-app-linux-*
+__MACOSX/
+*.zip
+*.tar.gz
+
+# Secrets & environment files
+*.key
+.env
+.env.*
+
+# Logs & temporary / backup files
+# 증거 로그(evidence/ 아래)는 제출물이므로 올린다
+*.log
+!evidence/**/*.log
+nohup.out
+*.tmp
+*.bak
+*.backup
+
+# macOS & editor files
+.DS_Store
+._*
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Tool state (oh-my-claudecode)
+.omc/
