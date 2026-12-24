@@ -1,0 +1,106 @@
+Script started on 2026-12-24 07:09:20+00:00 [TERM="xterm" TTY="/dev/pts/0" COLUMNS="100" LINES="17"]
+$ /opt/ag	 gent/agent-leak-app-arm64
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent_user' (uid=1000)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/agent_user/agent/agent_logs
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=275MB, CPU_MAX_OCCUPY=10%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-24 07:09:48,993 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-24 07:09:48,993 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 275MB 		[ OK ]
+ [ CPU    ] Limit: 10%  		[ OK ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-24 07:09:51,007 [INFO] >>> Scenario Selected: [Healthy System Monitoring]
+
+>>> [SYSTEM] ALL CONFIGURATIONS OPTIMAL. RUNNING STABILITY TEST... <<<
+
+2026-12-24 07:09:51,008 [INFO] [Scheduler] Task Scheduler Initialized.
+2026-12-24 07:09:51,009 [INFO] [Scheduler] Registered Tasks: ['Thread-A', 'Thread-B', 'Thread-C']
+2026-12-24 07:09:51,009 [INFO] [Scheduler] Starting task execution...
+2026-12-24 07:09:51,009 [INFO] [Thread-A] Task Started. Calculating... (20%)
+2026-12-24 07:09:51,062 [INFO] [Thread-A] Calculating... (40%)
+2026-12-24 07:09:51,118 [INFO] [Thread-A] Calculating... (60%)
+2026-12-24 07:09:51,174 [INFO] [Thread-A] Calculating... (80%)
+2026-12-24 07:09:51,229 [INFO] [Thread-A] Task Completed. (100%)
+2026-12-24 07:09:51,281 [INFO] [Thread-B] Task Started. Calculating... (20%)
+2026-12-24 07:09:51,337 [INFO] [Thread-B] Calculating... (40%)
+2026-12-24 07:09:51,388 [INFO] [Thread-B] Calculating... (60%)
+2026-12-24 07:09:51,441 [INFO] [Thread-B] Calculating... (80%)
+2026-12-24 07:09:51,497 [INFO] [Thread-B] Task Completed. (100%)
+2026-12-24 07:09:51,553 [INFO] [Thread-C] Task Started. Calculating... (20%)
+2026-12-24 07:09:51,605 [INFO] [Thread-C] Calculating... (40%)
+2026-12-24 07:09:51,658 [INFO] [Thread-C] Calculating... (60%)
+2026-12-24 07:09:51,714 [INFO] [Thread-C] Calculating... (80%)
+2026-12-24 07:09:51,769 [INFO] [Thread-C] Task Completed. (100%)
+2026-12-24 07:09:51,823 [INFO] [Scheduler] All tasks completed.
+2026-12-24 07:09:51,834 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-24 07:09:51,834 [INFO] [CpuWorker] Started. Maximum CPU Limit: 10%
+2026-12-24 07:09:51,834 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-24 07:09:53,955 [INFO] [CpuWorker] Peak reached (10.00%). Starting cooldown...
+2026-12-24 07:09:54,865 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-24 07:09:54,961 [INFO] [CpuWorker] Current Load: 10.00%
+2026-12-24 07:09:57,889 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-12-24 07:09:58,083 [INFO] [CpuWorker] Current Load: 8.42%
+2026-12-24 07:10:00,204 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-24 07:10:00,918 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-12-24 07:10:01,215 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-24 07:10:03,331 [INFO] [CpuWorker] Peak reached (10.00%). Starting cooldown...
+2026-12-24 07:10:03,946 [INFO] [MemoryWorker] Current Heap: 125MB
+2026-12-24 07:10:04,338 [INFO] [CpuWorker] Current Load: 10.00%
+2026-12-24 07:10:06,972 [INFO] [MemoryWorker] Current Heap: 150MB
+2026-12-24 07:10:07,466 [INFO] [CpuWorker] Current Load: 9.01%
+2026-12-24 07:10:10,005 [INFO] [MemoryWorker] Current Heap: 175MB
+2026-12-24 07:10:10,589 [INFO] [CpuWorker] Current Load: 7.54%
+2026-12-24 07:10:13,021 [INFO] [MemoryWorker] Current Heap: 200MB
+2026-12-24 07:10:13,714 [INFO] [CpuWorker] Current Load: 5.85%
+2026-12-24 07:10:15,832 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-24 07:10:16,051 [INFO] [MemoryWorker] Current Heap: 225MB
+2026-12-24 07:10:16,843 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-24 07:10:18,962 [INFO] [CpuWorker] Peak reached (10.00%). Starting cooldown...
+2026-12-24 07:10:19,078 [INFO] [MemoryWorker] Current Heap: 250MB
+2026-12-24 07:10:19,972 [INFO] [CpuWorker] Current Load: 10.00%
+2026-12-24 07:10:22,103 [INFO] [MemoryWorker] Current Heap: 275MB
+2026-12-24 07:10:22,103 [WARNING] [MemoryWorker] Memory Usage Reached Limit (275MB). Starting cleanup...
+2026-12-24 07:10:22,113 [INFO] [System] Memory Cache Flushed. Process Stabilized.
+
+>>> [SYSTEM] MEMORY RECOVERED (Cache Cleared) <<<
+
+2026-12-24 07:10:23,095 [INFO] [CpuWorker] Current Load: 9.32%
+2026-12-24 07:10:26,215 [INFO] [CpuWorker] Current Load: 8.97%
+2026-12-24 07:10:27,153 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-24 07:10:28,333 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-24 07:10:29,342 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-24 07:10:30,180 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-24 07:10:31,454 [INFO] [CpuWorker] Peak reached (10.00%). Starting cooldown...
+2026-12-24 07:10:32,463 [INFO] [CpuWorker] Current Load: 10.00%
+2026-12-24 07:10:33,211 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-12-24 07:10:34,582 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-12-24 07:10:35,592 [INFO] [CpuWorker] Current Load: 5.00%
+^C2026-12-24 07:10:35,925 [INFO] User interrupted process. Shutting down gracefully...
+2026-12-24 07:10:36,235 [INFO] [MemoryWorker] Current Heap: 100MB
+^CException ignored in: <module 'threading' from '/tmp/_MEIzlRHlG/threading.py'>
+Traceback (most recent call last):
+  File "threading.py", line 1567, in _shutdown
+KeyboardInterrupt: 
+$ exit
+
+Script done on 2026-12-24 07:10:41+00:00 [COMMAND_EXIT_CODE="0"]

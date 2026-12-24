@@ -1,0 +1,15 @@
+[2026-12-24 07:53:57] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 15.2% USED: 38.9336 MB | DISK: 1%
+[2026-12-24 07:53:59] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 25.5% USED: 65.332 MB | DISK: 1%
+[2026-12-24 07:54:01] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 35.3% USED: 90.3359 MB | DISK: 1%
+[2026-12-24 07:54:03] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 35.3% USED: 90.3359 MB | DISK: 1%
+[2026-12-24 07:54:06] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 45.1% USED: 115.34 MB | DISK: 1%
+[2026-12-24 07:54:08] PROCESS: agent-leak-app (PID: 31) CPU: 1.0% | MEM: 54.8% USED: 140.344 MB | DISK: 1%
+[2026-12-24 07:54:10] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 54.8% USED: 140.344 MB | DISK: 1%
+[2026-12-24 07:54:12] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 64.6% USED: 165.348 MB | DISK: 1%
+[2026-12-24 07:54:14] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 74.4% USED: 190.352 MB | DISK: 1%
+[2026-12-24 07:54:16] PROCESS: agent-leak-app (PID: 31) CPU: 1.0% | MEM: 84.1% USED: 215.355 MB | DISK: 1%
+[2026-12-24 07:54:19] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 84.1% USED: 215.355 MB | DISK: 1%
+[2026-12-24 07:54:21] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 93.9% USED: 240.359 MB | DISK: 1%
+[2026-12-24 07:54:23] PROCESS: agent-leak-app (PID: 31) CPU: 1.0% | MEM: 103.7% USED: 265.363 MB | DISK: 1%
+[2026-12-24 07:54:25] PROCESS: agent-leak-app (PID: 31) CPU: 0.0% | MEM: 103.7% USED: 265.363 MB | DISK: 1%
+[2026-12-24 07:54:26] PROCESS: agent-leak-app (PID: 31) has terminated.
