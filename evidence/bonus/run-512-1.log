@@ -1,0 +1,76 @@
+Script started on 2026-12-25 13:04:24+00:00 [TERM="xterm" TTY="/dev/pts/1" COLUMNS="101" LINES="57"]
+$/opt/agent/agent-leak-app-arm64
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent_user' (uid=1000)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/agent_user/agent/agent_logs
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=50%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 13:05:26,513 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 13:05:26,513 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 50%  		[ OK ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-25 13:05:28,528 [INFO] >>> Scenario Selected: [Healthy System Monitoring]
+
+>>> [SYSTEM] ALL CONFIGURATIONS OPTIMAL. RUNNING STABILITY TEST... <<<
+
+2026-12-25 13:05:28,529 [INFO] [Scheduler] Task Scheduler Initialized.
+2026-12-25 13:05:28,529 [INFO] [Scheduler] Registered Tasks: ['Thread-A', 'Thread-B', 'Thread-C']
+2026-12-25 13:05:28,529 [INFO] [Scheduler] Starting task execution...
+2026-12-25 13:05:28,529 [INFO] [Thread-B] Task Started. Calculating... (20%)
+2026-12-25 13:05:28,580 [INFO] [Thread-B] Calculating... (40%)
+2026-12-25 13:05:28,633 [INFO] [Thread-B] Calculating... (60%)
+2026-12-25 13:05:28,689 [INFO] [Thread-B] Calculating... (80%)
+2026-12-25 13:05:28,745 [INFO] [Thread-B] Task Completed. (100%)
+2026-12-25 13:05:28,799 [INFO] [Thread-C] Task Started. Calculating... (20%)
+2026-12-25 13:05:28,855 [INFO] [Thread-C] Calculating... (40%)
+2026-12-25 13:05:28,906 [INFO] [Thread-C] Calculating... (60%)
+2026-12-25 13:05:28,959 [INFO] [Thread-C] Calculating... (80%)
+2026-12-25 13:05:29,012 [INFO] [Thread-C] Task Completed. (100%)
+2026-12-25 13:05:29,065 [INFO] [Thread-A] Task Started. Calculating... (20%)
+2026-12-25 13:05:29,121 [INFO] [Thread-A] Calculating... (40%)
+2026-12-25 13:05:29,176 [INFO] [Thread-A] Calculating... (60%)
+2026-12-25 13:05:29,232 [INFO] [Thread-A] Calculating... (80%)
+2026-12-25 13:05:29,287 [INFO] [Thread-A] Task Completed. (100%)
+2026-12-25 13:05:29,339 [INFO] [Scheduler] All tasks completed.
+2026-12-25 13:05:29,352 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-25 13:05:29,352 [INFO] [CpuWorker] Started. Maximum CPU Limit: 50%
+2026-12-25 13:05:29,352 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-25 13:05:32,382 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-25 13:05:32,473 [INFO] [CpuWorker] Current Load: 12.87%
+2026-12-25 13:05:35,411 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-12-25 13:05:35,594 [INFO] [CpuWorker] Current Load: 18.10%
+2026-12-25 13:05:38,440 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-12-25 13:05:38,720 [INFO] [CpuWorker] Current Load: 18.96%
+2026-12-25 13:05:41,466 [INFO] [MemoryWorker] Current Heap: 125MB
+2026-12-25 13:05:41,846 [INFO] [CpuWorker] Current Load: 22.61%
+^C2026-12-25 13:05:42,341 [INFO] User interrupted process. Shutting down gracefully...
+2026-12-25 13:05:44,495 [INFO] [MemoryWorker] Current Heap: 150MB
+ex2026-12-25 13:05:44,970 [INFO] [CpuWorker] Current Load: 32.49%
+^CException ignored in: <module 'threading' from '/tmp/_MEIp51bRz/threading.py'>
+Traceback (most recent call last):
+  File "threading.py", line 1567, in _shutdown
+KeyboardInterrupt: 
+$ ^C
+$ exit
+
+Script done on 2026-12-25 13:05:51+00:00 [COMMAND_EXIT_CODE="130"]
