@@ -1,0 +1,18 @@
+2026-12-25 01:04:55
+agent_u+    1027    1026  0 01:04 pts/1    00:00:00 /opt/agent/agent-leak-app-arm64
+agent_u+    1028    1027  0 01:04 pts/1    00:00:00 /opt/agent/agent-leak-app-arm64
+    PID     TID STAT     TIME COMMAND
+   1028    1028 SNl+ 00:00:00 agent-leak-app-
+   1028    1091 SNl+ 00:00:00 agent-leak-app-
+   1028    1092 SNl+ 00:00:00 agent-leak-app-
+2836 /work/evidence/deadlock/before.log
+
+2026-12-25 01:05:16
+agent_u+    1027    1026  0 01:04 pts/1    00:00:00 /opt/agent/agent-leak-app-arm64
+agent_u+    1028    1027  0 01:04 pts/1    00:00:00 /opt/agent/agent-leak-app-arm64
+    PID     TID STAT     TIME COMMAND
+   1028    1028 SNl+ 00:00:00 agent-leak-app-
+   1028    1091 SNl+ 00:00:00 agent-leak-app-
+   1028    1092 SNl+ 00:00:00 agent-leak-app-
+2836 /work/evidence/deadlock/before.log
+

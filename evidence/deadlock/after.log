@@ -1,0 +1,110 @@
+Script started on 2026-12-25 01:07:18+00:00 [TERM="xterm" TTY="/dev/pts/0" COLUMNS="82" LINES="20"]
+$ exit    /opt/agent/agent-leak-app-arm64
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent_user' (uid=1000)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/agent_user/agent/agent_logs
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=300MB, CPU_MAX_OCCUPY=50%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 01:07:54,291 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 01:07:54,291 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 300MB 		[ OK ]
+ [ CPU    ] Limit: 50%  		[ OK ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-25 01:07:56,306 [INFO] >>> Scenario Selected: [Healthy System Monitoring]
+
+>>> [SYSTEM] ALL CONFIGURATIONS OPTIMAL. RUNNING STABILITY TEST... <<<
+
+2026-12-25 01:07:56,307 [INFO] [Scheduler] Task Scheduler Initialized.
+2026-12-25 01:07:56,307 [INFO] [Scheduler] Registered Tasks: ['Thread-A', 'Thread-B', 'Thread-C']
+2026-12-25 01:07:56,307 [INFO] [Scheduler] Starting task execution...
+2026-12-25 01:07:56,307 [INFO] [Thread-A] Task Started. Calculating... (20%)
+2026-12-25 01:07:56,362 [INFO] [Thread-A] Calculating... (40%)
+2026-12-25 01:07:56,418 [INFO] [Thread-A] Calculating... (60%)
+2026-12-25 01:07:56,472 [INFO] [Thread-A] Calculating... (80%)
+2026-12-25 01:07:56,527 [INFO] [Thread-A] Task Completed. (100%)
+2026-12-25 01:07:56,582 [INFO] [Thread-B] Task Started. Calculating... (20%)
+2026-12-25 01:07:56,637 [INFO] [Thread-B] Calculating... (40%)
+2026-12-25 01:07:56,691 [INFO] [Thread-B] Calculating... (60%)
+2026-12-25 01:07:56,743 [INFO] [Thread-B] Calculating... (80%)
+2026-12-25 01:07:56,796 [INFO] [Thread-B] Task Completed. (100%)
+2026-12-25 01:07:56,850 [INFO] [Thread-C] Task Started. Calculating... (20%)
+2026-12-25 01:07:56,904 [INFO] [Thread-C] Calculating... (40%)
+2026-12-25 01:07:56,960 [INFO] [Thread-C] Calculating... (60%)
+2026-12-25 01:07:57,011 [INFO] [Thread-C] Calculating... (80%)
+2026-12-25 01:07:57,063 [INFO] [Thread-C] Task Completed. (100%)
+2026-12-25 01:07:57,116 [INFO] [Scheduler] All tasks completed.
+2026-12-25 01:07:57,127 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-25 01:07:57,127 [INFO] [CpuWorker] Started. Maximum CPU Limit: 50%
+2026-12-25 01:07:57,128 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-25 01:08:00,155 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-25 01:08:00,250 [INFO] [CpuWorker] Current Load: 12.47%
+2026-12-25 01:08:03,181 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-12-25 01:08:03,370 [INFO] [CpuWorker] Current Load: 18.69%
+2026-12-25 01:08:06,210 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-12-25 01:08:06,497 [INFO] [CpuWorker] Current Load: 28.28%
+2026-12-25 01:08:09,241 [INFO] [MemoryWorker] Current Heap: 125MB
+2026-12-25 01:08:09,619 [INFO] [CpuWorker] Current Load: 29.04%
+2026-12-25 01:08:12,269 [INFO] [MemoryWorker] Current Heap: 150MB
+2026-12-25 01:08:12,747 [INFO] [CpuWorker] Current Load: 34.77%
+2026-12-25 01:08:15,297 [INFO] [MemoryWorker] Current Heap: 175MB
+2026-12-25 01:08:15,873 [INFO] [CpuWorker] Current Load: 39.14%
+2026-12-25 01:08:18,329 [INFO] [MemoryWorker] Current Heap: 200MB
+2026-12-25 01:08:18,998 [INFO] [CpuWorker] Current Load: 41.32%
+2026-12-25 01:08:21,358 [INFO] [MemoryWorker] Current Heap: 225MB
+2026-12-25 01:08:22,127 [INFO] [CpuWorker] Current Load: 42.40%
+2026-12-25 01:08:24,389 [INFO] [MemoryWorker] Current Heap: 250MB
+2026-12-25 01:08:25,255 [INFO] [CpuWorker] Current Load: 47.73%
+2026-12-25 01:08:27,376 [INFO] [CpuWorker] Peak reached (50.00%). Starting cooldown...
+2026-12-25 01:08:27,421 [INFO] [MemoryWorker] Current Heap: 275MB
+2026-12-25 01:08:28,390 [INFO] [CpuWorker] Current Load: 50.00%
+2026-12-25 01:08:30,442 [INFO] [MemoryWorker] Current Heap: 300MB
+2026-12-25 01:08:30,442 [WARNING] [MemoryWorker] Memory Usage Reached Limit (300MB). Starting cleanup...
+2026-12-25 01:08:30,453 [INFO] [System] Memory Cache Flushed. Process Stabilized.
+
+>>> [SYSTEM] MEMORY RECOVERED (Cache Cleared) <<<
+
+2026-12-25 01:08:31,516 [INFO] [CpuWorker] Current Load: 42.53%
+2026-12-25 01:08:34,643 [INFO] [CpuWorker] Current Load: 36.00%
+2026-12-25 01:08:35,490 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-25 01:08:37,774 [INFO] [CpuWorker] Current Load: 30.17%
+2026-12-25 01:08:38,513 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-25 01:08:40,904 [INFO] [CpuWorker] Current Load: 22.91%
+2026-12-25 01:08:41,533 [INFO] [MemoryWorker] Current Heap: 75MB
+^CTraceback (most recent call last):
+  File "os_pbl.py", line 845, in <module>
+  File "os_pbl.py", line 777, in run_scenario
+  File "threading.py", line 1096, in join
+  File "threading.py", line 1116, in _wait_for_tstate_lock
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "os_pbl.py", line 845, in <module>
+KeyboardInterrupt
+[PYI-22:ERROR] Failed to execute script 'os_pbl' due to unhandled exception!
+^CException ignored in sys.unraisablehook: <built-in function unraisablehook>
+KeyboardInterrupt
+$ ^C
+$ exit
+
+Script done on 2026-12-25 01:08:48+00:00 [COMMAND_EXIT_CODE="130"]

@@ -1,0 +1,48 @@
+Script started on 2026-12-25 01:03:27+00:00 [TERM="xterm" TTY="/dev/pts/0" COLUMNS="53" LINES="20"]
+$ /opt/agent/agent-leak-app-arm64
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent_user' (uid=1000)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/agent_user/agent/agent_logs
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=300MB, CPU_MAX_OCCUPY=50%, MULTI_THREAD_ENABLE=True
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 01:04:30,110 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 01:04:30,110 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 300MB 		[ OK ]
+ [ CPU    ] Limit: 50%  		[ OK ]
+ [ THREAD ] Concurrency: True 		[ WARNING ]
+--------------------------------------------------
+ >>> SYSTEM WARNING: POTENTIAL DEADLOCK IN CONCURRENT MODE.
+==================================================
+
+2026-12-25 01:04:32,125 [WARNING] [AgentWorker] Initializing concurrent transaction processors...
+2026-12-25 01:04:32,125 [WARNING] [System] CAUTION: Strict resource locking is enabled.
+2026-12-25 01:04:37,154 [INFO] [Worker-Thread-1] Process Started. Attempting to lock [Shared_Memory_A]...
+2026-12-25 01:04:37,155 [INFO] [AgentWorker][Worker-Thread-2] Process Started. Attempting to lock [Socket_Pool_B]...
+2026-12-25 01:04:37,155 [INFO] [AgentWorker][Worker-Thread-1] LOCK ACQUIRED: [Shared_Memory_A]. (Holding...)
+2026-12-25 01:04:37,155 [INFO] [AgentWorker] Waiting for worker threads to complete transactions...
+2026-12-25 01:04:37,156 [INFO] [AgentWorker][Worker-Thread-1] Processing critical data in Memory A...
+2026-12-25 01:04:37,156 [INFO] [AgentWorker][Worker-Thread-2] LOCK ACQUIRED: [Socket_Pool_B]. (Holding...)
+2026-12-25 01:04:37,156 [INFO] [AgentWorker][Worker-Thread-2] Establishing network connections in Pool B...
+2026-12-25 01:04:39,164 [INFO] [AgentWorker][Worker-Thread-1] Need resource [Socket_Pool_B] to finish job.
+2026-12-25 01:04:39,165 [INFO] [AgentWorker][Worker-Thread-1] WAITING for [Socket_Pool_B]... (Status: BLOCKED)
+2026-12-25 01:04:39,168 [INFO] [AgentWorker][Worker-Thread-2] Need resource [Shared_Memory_A] to write logs.
+2026-12-25 01:04:39,168 [INFO] [AgentWorker][Worker-Thread-2] WAITING for [Shared_Memory_A]... (Status: BLOCKED)
+Terminated
+$ exit
+
+Script done on 2026-12-25 01:06:08+00:00 [COMMAND_EXIT_CODE="143"]

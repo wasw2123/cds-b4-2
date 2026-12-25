@@ -11,7 +11,7 @@ if [ -z "$PID" ]; then
 fi
 
 while kill -0 "$PID" 2>/dev/null; do
-    CPU_USAGE=$(LC_ALL=C top -bn2 -d 1 -p $PID | tail -n 1 | awk '{print $9}')
+    CPU_USAGE=$(LC_ALL=C top -bn11 -d 0.1 -p $PID | awk -v pid="$PID" '$1==pid {n++; if (n>1 && $9>max) max=$9} END {printf "%.1f", max}')
     kill -0 "$PID" 2>/dev/null || break
 
     TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
@@ -19,7 +19,6 @@ while kill -0 "$PID" 2>/dev/null; do
     MEM_USAGE=$(awk -v used="$USED_MEM" -v limit="$MEMORY_LIMIT" 'BEGIN {printf "%.1f", used / limit * 100}')
     DISK_USAGE=$(df -P / | awk 'NR==2 {gsub(/%/, "", $5); print $5}')
     echo "[$TIMESTAMP] PROCESS: $APP_NAME (PID: $PID) CPU: $CPU_USAGE% | MEM: $MEM_USAGE% USED: $USED_MEM MB | DISK: $DISK_USAGE%"
-    sleep 1
 done
 
 TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
