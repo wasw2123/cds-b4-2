@@ -1,5 +1,7 @@
 # [Analysis] 스케줄링 추론 - 실행마다 FCFS, Priority, Round-Robin으로 보이는 세 가지 순서가 나타남
 
+이전: [교착상태](deadlock.md) · [README로 돌아가기](../README.md) · 다음: [운영 개선안](operations.md)
+
 ## 1. 로그 관찰 개요
 
 `agent-leak-app`을 정상 설정으로 실행하면 `Scheduler`가 작업 3개(`Thread-A`, `Thread-B`, `Thread-C`)를 처리하면서 시각과 진행률을 남긴다. 이 로그로 작업을 고르고 바꾸는 규칙을 추론했다.
@@ -142,3 +144,7 @@ Round-Robin은 모든 작업을 빨리 **시작**하지만 전체는 약 0.31초
 
 - **Priority의 기아 상태**는 오래 기다린 작업의 우선순위를 점점 올리는 에이징(aging)으로 막는다.
 - **짧은 작업과 긴 작업이 섞인 서비스**에는 다단계 피드백 큐(MLFQ, Multi-Level Feedback Queue)를 고려한다. 작업의 길이는 미리 알기 어려우므로, 일단 실행해 보고 할당량을 다 쓴 작업을 낮은 단계로 내린다. 짧은 작업은 빨리 끝내고 긴 작업은 나누어 처리할 수 있다.
+
+---
+
+이전: [교착상태](deadlock.md) · [README로 돌아가기](../README.md) · 다음: [운영 개선안](operations.md)
