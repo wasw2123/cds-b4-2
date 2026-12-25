@@ -32,6 +32,8 @@
 | [before.log](../evidence/deadlock/before.log) | `MULTI_THREAD_ENABLE=true` 앱 로그, 종료 코드 |
 | [before-monitor.log](../evidence/deadlock/before-monitor.log) | `MULTI_THREAD_ENABLE=true` 관제 로그 |
 | [before-state.log](../evidence/deadlock/before-state.log) | 멈춘 동안의 프로세스, 스레드, 로그 크기 (2회) |
+| [before-stack.log](../evidence/deadlock/before-stack.log) | 멈춘 스레드의 커널 스택과 시스템 콜 (2회, 별도 실행) |
+| [before-stack-app.log](../evidence/deadlock/before-stack-app.log) | 스택을 기록한 실행의 앱 로그 |
 | [after.log](../evidence/deadlock/after.log) | `MULTI_THREAD_ENABLE=false` 앱 로그 |
 | [after-monitor.log](../evidence/deadlock/after-monitor.log) | `MULTI_THREAD_ENABLE=false` 관제 로그 |
 
@@ -72,6 +74,35 @@ agent_u+    1028    1027  0 01:04 pts/1    00:00:00 /opt/agent/agent-leak-app-ar
 | 스레드 3개의 누적 CPU 시간 | `00:00:00` | `00:00:00` | 초 단위로는 CPU 사용이 늘지 않음 |
 | 로그 파일 크기 | 2836바이트 | 2836바이트 | 새 로그가 없음 |
 
+### 스택: 멈춘 지점
+
+같은 설정으로 다시 실행해 멈춘 상태를 만든 뒤, 커널이 보여 주는 `/proc/<PID>/task/<TID>/`의 `stack`, `wchan`, `syscall`을 읽었다. 이 실행의 마지막 로그는 13:59:19.616이고, 약 28초 뒤와 48초 뒤에 두 번 기록했다. 아래는 스레드 하나의 기록이다.
+
+```text
+2026-12-25 13:59:47
+TID 14 wchan=futex_wait syscall=98 0x3d559de0 0x189 0x0 0x0 0x0 0xffffffff 0xffff935edb70 0xffff947ccb8c
+[<0>] futex_wait+0x1a4/0x370
+[<0>] __arm64_sys_futex+0x11c/0x320
+[<0>] do_el0_svc+0x70/0xe8
+[<0>] el0_svc+0x28/0x78
+[<0>] el0t_64_sync_handler+0x40/0x100
+[<0>] el0t_64_sync+0x154/0x158
+```
+
+| TID | 멈춘 함수 | 기다리는 주소 | 제한 시간 | 14:00:07에 다시 기록한 결과 |
+|---|---|---|---|---|
+| 13 (메인 스레드) | `futex_wait` | `0xffff8c000b70` | `0x0` (없음) | 같음 |
+| 14 | `futex_wait` | `0x3d559de0` | `0x0` (없음) | 같음 |
+| 15 | `futex_wait` | `0x3d562bb0` | `0x0` (없음) | 같음 |
+
+`syscall`의 98은 arm64의 `futex` 시스템 콜 번호이고, 이어지는 값 중 첫 번째가 기다리는 주소, 네 번째가 제한 시간이다. 스택은 아래에서 위로 호출된 순서이며, 맨 위의 `futex_wait`가 멈춘 지점이다.
+
+기록에 쓴 명령은 다음과 같다. 스택은 관리자 권한이 있어야 읽을 수 있다.
+
+```bash
+docker exec --privileged -u root b42 bash -c 'P=$(pgrep -n agent-leak-app); for n in 1 2; do date "+%F %T"; for t in /proc/$P/task/*; do echo "TID ${t##*/} wchan=$(cat $t/wchan) syscall=$(cat $t/syscall)"; cat $t/stack; done; echo; [ $n = 1 ] && sleep 20; done'
+```
+
 ### 관제 로그: CPU를 쓰지 않음
 
 아래는 멈춘 뒤의 기록에서 뽑은 것이다. 마지막 줄은 직접 `kill`로 종료한 뒤의 기록이다.
@@ -98,9 +129,14 @@ CPU는 측정한 50줄 모두 `0.0%`다. 메모리는 16.7MB에서 9.9MB로 줄�
 | Worker-Thread-1 | `Shared_Memory_A` | 01:04:37.155 | `Socket_Pool_B` | 01:04:39.165 |
 | Worker-Thread-2 | `Socket_Pool_B` | 01:04:37.156 | `Shared_Memory_A` | 01:04:39.168 |
 
+- **스레드 3개가 모두 락을 기다리는 함수에서 멈췄다.** 별도 실행에서 읽은 스택의 맨 위가 모두 `futex_wait`였고, 20초 뒤에도 같은 주소를 기다리고 있었다. `futex`(fast userspace mutex)는 리눅스에서 락을 기다릴 때 쓰는 시스템 콜이다.
+- **제한 시간 없이 기다렸다.** 세 스레드 모두 `futex`의 제한 시간이 `0x0`이므로 시간이 지나도 저절로 깨어나지 않는다.
+
 ### 추론: 교착상태
 
 스레드 1은 B를 얻어야 작업을 끝내고 A를 놓을 수 있는데, B는 스레드 2가 쥐고 있다. 스레드 2는 A를 얻어야 작업을 끝내고 B를 놓을 수 있는데, A는 스레드 1이 쥐고 있다. 둘 다 기다리는 동안 쥔 락을 놓지 않으므로 이 대기는 스스로 끝나지 않는다.
+
+스택은 이 추론을 보강한다. 작업 스레드로 보이는 14번과 15번은 서로 다른 주소를 기다리므로 같은 락 하나에 몰린 것이 아니다. 13번은 PID와 같은 메인 스레드이며, `Waiting for worker threads to complete transactions...` 로그로 볼 때 두 스레드가 끝나기를 기다리는 것으로 추정한다.
 
 자원 할당 그래프로 그리면 화살표가 출발한 곳으로 돌아온다. `자원 → 스레드`는 쥐고 있다는 뜻이고, `스레드 → 자원`은 기다린다는 뜻이다.
 
@@ -118,7 +154,7 @@ graph LR
 |---|---|---|
 | 상호 배제 | 한 스레드가 쥔 락을 다른 스레드가 요청하자 `BLOCKED`가 됨 | 로그로 확인 |
 | 점유 대기 | 두 스레드 모두 `LOCK ACQUIRED ... (Holding...)` 뒤에 락을 놓았다는 로그 없이 `WAITING`을 남김 | 로그로 확인 |
-| 비선점 | 약 51초 동안 락이 회수되거나 대기가 풀린 기록이 없음 | 추정 |
+| 비선점 | 약 51초 동안 락이 회수되거나 대기가 풀린 기록이 없고, 제한 시간 없이 기다림 | 추정 |
 | 순환 대기 | 스레드 1 → B → 스레드 2 → A → 스레드 1 | 로그로 확인 |
 
 ### 다른 "멈춤"과 구분한 근거
@@ -180,7 +216,8 @@ After에서는 작업이 끝까지 진행됐고 그 뒤에도 앱이 계속 일�
 
 - After는 같은 작업을 교착상태 없이 끝냈다는 증거가 아니다. Before의 두 스레드가 하던 작업(`Processing critical data in Memory A`, `Establishing network connections in Pool B`)이 After 로그에는 없다.
 - 각 설정의 기록은 한 번씩이고, After는 약 47초만 관찰했다.
-- 락의 상태는 앱이 남긴 로그로 판단했다. 스레드가 멈춘 코드 위치(스택)는 확인하지 않았다.
+- 스택은 커널 쪽의 멈춘 지점이다. 어떤 주소가 `Shared_Memory_A`인지, 어떤 TID가 Worker-Thread-1인지는 나오지 않는다. 그래서 누가 무엇을 쥐었는지는 앱의 락 로그로 판단했다.
+- `futex_wait`는 정상적으로 기다리는 스레드에서도 나올 수 있어 스택만으로 교착상태라고 할 수 없다.
 
 ### 근본 해결 제안
 

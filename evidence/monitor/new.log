@@ -1,0 +1,21 @@
+[2026-12-25 14:17:08] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:10] PROCESS: agent-leak-app (PID: 16) CPU: 9.1% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:11] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:12] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:13] PROCESS: agent-leak-app (PID: 16) CPU: 30.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:14] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:16] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:17] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:18] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:19] PROCESS: agent-leak-app (PID: 16) CPU: 18.2% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:20] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:22] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:23] PROCESS: agent-leak-app (PID: 16) CPU: 30.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:24] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:25] PROCESS: agent-leak-app (PID: 16) CPU: 45.5% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:26] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:28] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:29] PROCESS: agent-leak-app (PID: 16) CPU: 30.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:30] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:31] PROCESS: agent-leak-app (PID: 16) CPU: 0.0% | MEM: 5.6% USED: 16.6836 MB | DISK: 1%
+[2026-12-25 14:17:32] PROCESS: agent-leak-app (PID: 16) has terminated.

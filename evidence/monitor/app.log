@@ -1,0 +1,40 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent_user' (uid=1000)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/agent_user/agent/agent_logs
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=300MB, CPU_MAX_OCCUPY=60%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 14:17:04,711 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 14:17:04,711 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 300MB 		[ OK ]
+ [ CPU    ] Limit: 60%  		[ WARNING: Recommend Under 50% ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-25 14:17:06,727 [INFO] [CpuWorker] Started. Maximum CPU Limit: 60%
+2026-12-25 14:17:06,727 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-25 14:17:09,849 [INFO] [CpuWorker] Current Load: 13.20%
+2026-12-25 14:17:12,977 [INFO] [CpuWorker] Current Load: 22.11%
+2026-12-25 14:17:16,104 [INFO] [CpuWorker] Current Load: 23.56%
+2026-12-25 14:17:19,231 [INFO] [CpuWorker] Current Load: 27.60%
+2026-12-25 14:17:22,350 [INFO] [CpuWorker] Current Load: 35.22%
+2026-12-25 14:17:25,479 [INFO] [CpuWorker] Current Load: 42.24%
+2026-12-25 14:17:28,606 [INFO] [CpuWorker] Current Load: 48.41%
+2026-12-25 14:17:31,732 [INFO] [CpuWorker] Current Load: 54.92%
+2026-12-25 14:17:31,833 [CRITICAL] [CpuWorker] CPU Threshold Violated! (54.919999999999995%).
